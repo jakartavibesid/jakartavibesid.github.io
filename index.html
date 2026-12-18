@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Jakarta Vibes — Your city, every day</title>
+<style>
+:root{--navy:#10243a;--navy2:#183650;--ink:#17283b;--muted:#64748b;--paper:#f4f7fa;--card:#fff;--line:#e3eaf0;--teal:#16a6a1;--gold:#e9b85c;--red:#d75b5b;--green:#198b69;--shadow:0 10px 30px rgba(16,36,58,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0b1d2c30}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.09em}.brandmark{width:38px;height:38px;border:1px solid #ffffff66;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:21px}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:#b8c8d7;font-weight:600}.navlinks{display:flex;gap:22px;font-size:13px;color:#d5e0e9}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--gold)}
+.hero{background:linear-gradient(120deg,#10243a,#1d4960 68%,#1d7776);color:white;padding:58px 0 42px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#f0c978;font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;max-width:720px;margin:14px 0}.hero p{color:#d5e2eb;max-width:620px;font-size:17px;margin:0 0 24px}.heroactions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.btn.primary{background:var(--gold);color:#17283b}.btn.ghost{border:1px solid #ffffff55;color:white;background:#ffffff0c}
+main{padding:28px 0 64px}.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}.dateinfo{color:var(--muted);font-size:13px}.locationselect{border:1px solid var(--line);background:white;padding:10px 13px;border-radius:10px;color:var(--ink);font-weight:700}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}.sectionhead h2{font-size:22px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.metriclabel{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:7px}.metricvalue{font-size:31px;font-weight:850;letter-spacing:-.04em;margin:10px 0 2px}.unit{font-size:13px;font-weight:600;color:var(--muted)}.sub{font-size:12px;color:var(--muted)}.status{display:inline-flex;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;background:#eef3f7;color:#486174;margin-top:10px}.status.good{background:#e4f5ef;color:#167456}.status.warn{background:#fff2dc;color:#99620b}.status.live{background:#e2f5f3;color:#087c77}
+.twocol{grid-template-columns:1.45fr 1fr}.chartbox{height:220px;margin-top:12px}.chartbox canvas{width:100%;height:100%}.brief{background:linear-gradient(135deg,#fff,#f7fbfc);border-left:4px solid var(--teal)}.brief h3{margin:0 0 8px;font-size:18px}.brief p{margin:0;color:#506174;font-size:14px}.briefmeta{font-size:11px;color:var(--muted);margin-top:14px}
+.watchgrid{grid-template-columns:repeat(3,1fr)}.watchcard h3{font-size:16px;margin:8px 0 5px}.watchcard p{font-size:13px;color:var(--muted);margin:0 0 14px}.watchicon{width:40px;height:40px;border-radius:12px;background:#edf5f7;display:grid;place-items:center;font-size:20px}.textlink{font-size:12px;font-weight:800;color:#087e7a;text-decoration:none}.textlink:hover{text-decoration:underline}
+.sourcegrid{grid-template-columns:repeat(2,1fr)}.source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.source:last-child{border-bottom:0}.source strong{font-size:13px}.source small{display:block;color:var(--muted);font-size:11px}.source a{font-size:12px;color:#087e7a;font-weight:800;text-decoration:none;white-space:nowrap}
+.notice{padding:13px 15px;background:#fff8e9;border:1px solid #f4e3bd;border-radius:12px;color:#78551c;font-size:12px;margin-top:16px}
+footer{background:var(--navy);color:#d0dce5;padding:30px 0;font-size:12px}footer .footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#f0c978}
+.loading{color:var(--muted);font-size:12px}.error{color:#a64c43}.refresh{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 11px;font-weight:750;cursor:pointer}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.watchgrid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 15px}.nav{height:62px}.navlinks{display:none}.hero{padding:42px 0 34px}.hero p{font-size:15px}.metrics{gap:10px}.card{padding:14px}.metricvalue{font-size:26px}.watchgrid,.sourcegrid{grid-template-columns:1fr}.sectionhead{margin-top:27px}.chartbox{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="brandmark">JV</div><div>JAKARTA VIBES<small>YOUR CITY, EVERY DAY</small></div></div>
+ <nav class="navlinks"><a href="#today">Today</a><a href="#watch">City watch</a><a href="#briefing">Daily briefing</a><a href="#sources">Data sources</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+ <div class="eyebrow">The city pulse · Jakarta, Indonesia</div>
+ <h1>Feel the city.<br>Know what’s changing.</h1>
+ <p>A daily snapshot of Jakarta’s air, weather, mobility and neighbourhood conditions — with clear sources and practical context.</p>
+ <div class="heroactions"><a class="btn primary" href="#today">Explore today’s conditions ↓</a><a class="btn ghost" href="#sources">Where the data comes from</a></div>
+</div></section>
+<main class="wrap">
+ <div class="toprow" id="today">
+  <div><div class="eyebrow" style="color:#138b87">JAKARTA DAILY MONITOR</div><div class="dateinfo" id="dateLine">Loading Jakarta local time…</div></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+   <select class="locationselect" id="areaSelect" aria-label="Choose Jakarta area">
+    <option value="central">Central Jakarta</option><option value="north">North Jakarta</option><option value="west">West Jakarta</option><option value="south">South Jakarta</option><option value="east">East Jakarta</option>
+   </select><button class="refresh" id="refreshBtn">↻ Refresh</button>
+  </div>
+ </div>
+ <div class="grid metrics">
+  <article class="card"><div class="metriclabel">☁ WEATHER NOW</div><div class="metricvalue" id="temp">—</div><div class="sub" id="weatherDesc">Fetching forecast…</div><span class="status live">Model data</span></article>
+  <article class="card"><div class="metriclabel">◉ PM2.5</div><div class="metricvalue" id="pm25">—</div><div class="sub">µg/m³ · modelled concentration</div><span class="status" id="pmStatus">Loading</span></article>
+  <article class="card"><div class="metriclabel">◉ PM10</div><div class="metricvalue" id="pm10">—</div><div class="sub">µg/m³ · modelled concentration</div><span class="status" id="pm10Status">Loading</span></article>
+  <article class="card"><div class="metriclabel">☔ RAIN CHANCE</div><div class="metricvalue" id="rain">—</div><div class="sub">Next forecast hour</div><span class="status live">Forecast</span></article>
+ </div>
+ <div class="sectionhead"><div><h2>Today at a glance</h2><p>Conditions for the selected Jakarta area.</p></div><span class="loading" id="updatedAt">Waiting for data…</span></div>
+ <div class="grid twocol">
+  <article class="card"><div class="metriclabel">AIR QUALITY TREND · PM2.5</div><div class="chartbox"><canvas id="airChart" aria-label="Hourly PM2.5 trend"></canvas></div><div class="sub" id="airCaption">Hourly model forecast. Not a roadside sensor reading.</div></article>
+  <article class="card brief" id="briefing"><div class="eyebrow" style="color:#138b87">THE DAILY VIBE</div><h3 id="briefTitle">Your Jakarta briefing is loading</h3><p id="briefText">We are collecting weather and air-quality model data for your selected area.</p><div class="briefmeta" id="briefMeta">This summary is generated from the data shown on this page.</div></article>
+ </div>
+ <div class="sectionhead" id="watch"><div><h2>City watch</h2><p>Know what to check before you head out.</p></div></div>
+ <div class="grid watchgrid">
+  <article class="card watchcard"><div class="watchicon">🚦</div><h3>Traffic & commuting</h3><p>Check current congestion, incidents and route conditions. This prototype opens a live traffic map; it does not claim to measure traffic itself.</p><a class="textlink" id="trafficLink" target="_blank" rel="noopener">Open Jakarta traffic map ↗</a></article>
+  <article class="card watchcard"><div class="watchicon">🌊</div><h3>Flood & water levels</h3><p>Use Jakarta’s official flood dashboard for inundation reports, water levels, pumps and floodgate status.</p><a href="https://pantaubanjir.jakarta.go.id/" target="_blank" rel="noopener" class="textlink">Open Pantau Banjir ↗</a></article>
+  <article class="card watchcard"><div class="watchicon">🔊</div><h3>Noise & soundscape</h3><p>No verified citywide live noise feed is connected yet. Avoid treating phone microphone estimates or anecdotal reports as official measurements.</p><span class="status warn">No live verified feed</span></article>
+  <article class="card watchcard"><div class="watchicon">🌦️</div><h3>Weather & rainfall</h3><p>Hourly conditions and rain forecasts are shown above. For official kelurahan-level forecasts, check BMKG.</p><a href="https://www.bmkg.go.id/data/prakiraan-cuaca" target="_blank" rel="noopener" class="textlink">Open BMKG forecast ↗</a></article>
+  <article class="card watchcard"><div class="watchicon">🌿</div><h3>Fresh air & outdoor time</h3><p>Use the PM2.5 and PM10 trend as a broad model estimate. Local conditions can differ near roads, industry and construction.</p><a href="https://udara.jakarta.go.id/" target="_blank" rel="noopener" class="textlink">Open Udara Jakarta ↗</a></article>
+  <article class="card watchcard"><div class="watchicon">🏙️</div><h3>City life & disruptions</h3><p>Future editions can add verified road closures, public transport alerts, public events and community observations.</p><span class="status">Coming next</span></article>
+ </div>
+ <div class="notice"><strong>How to read this dashboard:</strong> Weather and particulate readings are model outputs, not measurements from a sensor at your exact street. Traffic, flood and noise status must be confirmed through their linked sources. Always check timestamps and official alerts before making safety decisions.</div>
+ <div class="sectionhead" id="sources"><div><h2>Data sources & transparency</h2><p>Every number should be traceable to a named source.</p></div></div>
+ <div class="grid sourcegrid">
+  <div class="card">
+   <div class="source"><div><strong>Open-Meteo Weather API</strong><small>Temperature, humidity, rain and wind forecast</small></div><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Documentation ↗</a></div>
+   <div class="source"><div><strong>Open-Meteo Air Quality API</strong><small>PM2.5 and PM10 model forecast · CAMS</small></div><a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Documentation ↗</a></div>
+   <div class="source"><div><strong>BMKG</strong><small>Official Indonesian weather forecasts</small></div><a href="https://www.bmkg.go.id/data/prakiraan-cuaca" target="_blank" rel="noopener">Official site ↗</a></div>
+  </div>
+  <div class="card">
+   <div class="source"><div><strong>Pantau Banjir Jakarta</strong><small>BPBD flood information and water levels</small></div><a href="https://pantaubanjir.jakarta.go.id/" target="_blank" rel="noopener">Official site ↗</a></div>
+   <div class="source"><div><strong>Udara Jakarta</strong><small>Jakarta air-quality monitoring portal</small></div><a href="https://udara.jakarta.go.id/" target="_blank" rel="noopener">Official site ↗</a></div>
+   <div class="source"><div><strong>Jakarta traffic map</strong><small>External live map; availability varies by provider</small></div><a id="trafficSource" target="_blank" rel="noopener">Open map ↗</a></div>
+  </div>
+ </div>
+</main>
+<footer><div class="wrap footrow"><div><strong>JAKARTA VIBES</strong><br>Your city, every day.</div><div>Prototype · English edition · Built for public information<br>Weather & air quality refresh on demand · Asia/Jakarta time</div><div><a href="#today">Back to top ↑</a></div></div></footer>
+<script>
+const AREAS={
+ central:{name:"Central Jakarta",lat:-6.1754,lon:106.8272},
+ north:{name:"North Jakarta",lat:-6.1384,lon:106.8639},
+ west:{name:"West Jakarta",lat:-6.1683,lon:106.7588},
+ south:{name:"South Jakarta",lat:-6.2615,lon:106.8106},
+ east:{name:"East Jakarta",lat:-6.2250,lon:106.9004}
+};
+const $=id=>document.getElementById(id);
+let airChart=null;
+function localDate(){return new Intl.DateTimeFormat("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Jakarta"}).format(new Date())}
+function localTime(){return new Intl.DateTimeFormat("en-US",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).format(new Date())}
+function setStatus(id,text,kind=""){const el=$(id);el.textContent=text;el.className="status "+kind}
+function pmLabel(v){if(v==null)return ["Unavailable",""];if(v<=15)return ["Lower modelled level","good"];if(v<=35)return ["Elevated modelled level","warn"];return ["High modelled level","warn"]}
+function drawLine(canvas, labels, values){
+ const ctx=canvas.getContext("2d"), w=canvas.clientWidth*devicePixelRatio,h=canvas.clientHeight*devicePixelRatio;
+ canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);
+ const pad={l:38,r:12,t:15,b:28},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ const valid=values.filter(v=>Number.isFinite(v));if(!valid.length){ctx.fillStyle="#64748b";ctx.font="14px sans-serif";ctx.fillText("Trend data unavailable",20,35);return}
+ const max=Math.max(20,Math.ceil(Math.max(...valid)/10)*10),min=0;
+ ctx.strokeStyle="#e5edf2";ctx.lineWidth=1;ctx.fillStyle="#75869a";ctx.font=`${11*devicePixelRatio}px sans-serif`;
+ for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(Math.round(max*(1-i/4))),4,y+4)}
+ let pts=values.map((v,i)=>({x:pad.l+(cw*i/Math.max(1,values.length-1)),y:pad.t+ch-(Math.max(0,v||0)/max)*ch}));
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle="#159c98";ctx.lineWidth=3*devicePixelRatio;ctx.stroke();
+ ctx.lineTo(pts[pts.length-1].x,pad.t+ch);ctx.lineTo(pts[0].x,pad.t+ch);ctx.closePath();ctx.fillStyle="rgba(21,156,152,.10)";ctx.fill();
+ labels.forEach((l,i)=>{if(i%Math.ceil(labels.length/5)===0){ctx.fillStyle="#75869a";ctx.fillText(l,pad.l+(cw*i/Math.max(1,labels.length-1))-10*devicePixelRatio,h-5*devicePixelRatio)}});
+}
+function makeBrief(area,temp,pm,rain,weather){
+ let title="A mixed Jakarta day",parts=[];
+ if(pm!=null)parts.push(pm<=15?"Modelled particulate levels are relatively lower.":pm<=35?"Modelled particulate levels are elevated; consider limiting prolonged strenuous activity near busy roads.":"Modelled particulate levels are high; check official local air-quality readings before extended outdoor activity.");
+ if(rain!=null)parts.push(rain>=50?"Rain is likely in the next forecast hour. Keep an eye on local rainfall and flood alerts.":"The next-hour rain probability is relatively low in this forecast.");
+ if(temp!=null)parts.push(`Air temperature is around ${Math.round(temp)}°C in the ${area} forecast grid.`);
+ if(weather)parts.push(weather+".");
+ if(pm!=null&&pm>35)title="Air quality deserves attention";
+ else if(rain!=null&&rain>=50)title="Keep an eye on the rain";
+ else if(pm!=null&&pm<=15)title="A relatively clearer model outlook";
+ $("briefTitle").textContent=title;
+ $("briefText").textContent=parts.join(" ");
+ $("briefMeta").textContent="Automated summary · model data for "+area+" · "+localTime()+" WIB. Not an official health or emergency alert.";
+}
+async function load(){
+ const key=$("areaSelect").value, a=AREAS[key];
+ $("dateLine").textContent=localDate()+" · "+a.name+" · "+localTime()+" WIB";
+ $("updatedAt").textContent="Updating…";
+ $("trafficLink").href="https://www.google.com/maps/@"+a.lat+","+a.lon+",13z/data=!5m1!1e1";
+ $("trafficSource").href=$("trafficLink").href;
+ const base=`latitude=${a.lat}&longitude=${a.lon}&timezone=Asia%2FJakarta`;
+ const weatherURL=`https://api.open-meteo.com/v1/forecast?${base}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m&hourly=precipitation_probability,temperature_2m&forecast_days=2`;
+ const airURL=`https://air-quality-api.open-meteo.com/v1/air-quality?${base}&current=pm2_5,pm10&hourly=pm2_5,pm10&forecast_days=2`;
+ try{
+  const [wr,ar]=await Promise.all([fetch(weatherURL),fetch(airURL)]);
+  if(!wr.ok||!ar.ok)throw new Error("One or more public data services did not respond.");
+  const [w,aq]=await Promise.all([wr.json(),ar.json()]);
+  const c=w.current||{}, ac=aq.current||{}, h=aq.hourly||{}, wh=w.hourly||{};
+  const temp=c.temperature_2m, pm=ac.pm2_5, pm10=ac.pm10;
+  $("temp").textContent=temp==null?"—":Math.round(temp)+"°";
+  $("weatherDesc").textContent=`Feels like ${c.apparent_temperature??"—"}°C · humidity ${c.relative_humidity_2m??"—"}% · wind ${c.wind_speed_10m??"—"} km/h`;
+  $("pm25").textContent=pm==null?"—":Number(pm).toFixed(1);
+  $("pm10").textContent=pm10==null?"—":Number(pm10).toFixed(1);
+  $("rain").textContent=(wh.precipitation_probability?.[new Date().getHours()]??"—")+"%";
+  let [pl,pk]=pmLabel(pm);setStatus("pmStatus",pl,pk);let [p10l,p10k]=pmLabel(pm10);setStatus("pm10Status",p10l,p10k);
+  const code=c.weather_code;
+  const desc=({0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Depositing rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",80:"Rain showers",81:"Rain showers",82:"Heavy rain showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"})[code]||"Current weather conditions";
+  $("weatherDesc").textContent=desc+` · feels like ${c.apparent_temperature??"—"}°C · humidity ${c.relative_humidity_2m??"—"}%`;
+  const now=new Date();let start=0;while(start<h.time?.length&&new Date(h.time[start])<now)start++;
+  let times=(h.time||[]).slice(start,start+24),vals=(h.pm2_5||[]).slice(start,start+24);
+  drawLine($("airChart"),times.map(t=>t.slice(11,16)),vals);
+  makeBrief(a.name,temp,pm,wh.precipitation_probability?.[Math.min(start,wh.precipitation_probability.length-1)],desc);
+  $("updatedAt").textContent="Updated "+localTime()+" WIB · Open-Meteo";
+  $("airCaption").textContent="Hourly CAMS-based model forecast · "+a.name+". Not a roadside sensor reading.";
+ }catch(err){
+  $("updatedAt").textContent="Live data temporarily unavailable";
+  $("weatherDesc").textContent="Could not retrieve current forecast. Try refreshing.";
+  $("briefTitle").textContent="Live data connection unavailable";
+  $("briefText").textContent="The public data services did not respond. Please try again later or use the official source links below.";
+  $("briefMeta").textContent="No live values are being fabricated.";
+  $("airCaption").textContent="Trend unavailable until the data connection returns.";
+  drawLine($("airChart"),[],[]);
+  ["temp","pm25","pm10","rain"].forEach(id=>$(id).textContent="—");
+  setStatus("pmStatus","Unavailable");setStatus("pm10Status","Unavailable");
+ }
+}
+$("areaSelect").addEventListener("change",load);$("refreshBtn").addEventListener("click",load);
+window.addEventListener("resize",()=>{if(airChart){}});
+load();
+</script>
+</body></html>
